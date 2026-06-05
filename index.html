@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Crescite Properties | Buy · Build · Invest</title>
+<meta name="description" content="Crescite Properties – Premier Real Estate, Construction, Leasing & Training in Port Harcourt, Rivers State."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --maroon: #800020;
+  --maroon-deep: #5a0016;
+  --maroon-rich: #9a0028;
+  --gold: #C9A84C;
+  --gold-light: #E2C46E;
+  --gold-pale: #f5edd5;
+  --cream: #FDFAF5;
+  --off-white: #F8F4EE;
+  --dark: #1A1410;
+  --mid: #6B5B4E;
+  --light-text: #9C8C7E;
+  --border: rgba(180,150,100,0.18);
+  --r: 10px;
+  --nav-h: 72px;
+  --ease: cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;border:none;outline:none;font-family:'DM Sans',sans-serif}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--maroon);border-radius:2px}
+
+/* Progress */
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--maroon),var(--gold));z-index:9999;width:0;transition:width 0.1s}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;background:var(--maroon);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.8s var(--ease),visibility 0.8s}
+#loader.gone{opacity:0;visibility:hidden}
+.loader-emblem{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:#fff;letter-spacing:6px;margin-bottom:32px;animation:breathe 1.5s ease-in-out infinite}
+.loader-emblem span{color:var(--gold)}
+.loader-line{width:200px;height:1px;background:rgba(255,255,255,0.15);position:relative;overflow:hidden}
+.loader-line::after{content:'';position:absolute;left:0;top:0;height:100%;width:60%;background:var(--gold);animation:sweep 1.6s ease-in-out infinite}
+@keyframes sweep{0%{left:-60%}100%{left:110%}}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:0.6}}
+
+/* ── NAVBAR ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-h);display:flex;align-items:center;transition:all 0.4s var(--ease)}
+#nav.solid{background:rgba(253,250,245,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);box-shadow:0 4px 24px rgba(128,0,32,0.06)}
+.nav-w{max-width:1240px;margin:0 auto;padding:0 32px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.nav-logo img{height:38px;width:auto;object-fit:contain}
+.logo-ph{background:var(--maroon);border-radius:6px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1.1rem;font-weight:700}
+.nav-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--maroon);letter-spacing:0.5px}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{padding:8px 16px;font-size:0.83rem;font-weight:500;color:var(--mid);border-radius:6px;transition:all 0.25s;letter-spacing:0.3px;position:relative}
+.nav-links a:hover,.nav-links a.act{color:var(--maroon)}
+.nav-links a.act::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:4px;height:4px;background:var(--gold);border-radius:50%}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.btn-wa-nav{display:flex;align-items:center;gap:7px;background:#22C55E;color:#fff;padding:9px 18px;border-radius:40px;font-size:0.82rem;font-weight:600;transition:all 0.25s;letter-spacing:0.3px}
+.btn-wa-nav:hover{background:#16a34a;transform:translateY(-1px)}
+.btn-client-nav{background:var(--maroon);color:#fff;padding:9px 18px;border-radius:40px;font-size:0.82rem;font-weight:600;transition:all 0.25s}
+.btn-client-nav:hover{background:var(--maroon-deep);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;width:38px;height:38px;align-items:center;justify-content:center;background:transparent;border-radius:6px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--dark);border-radius:1px;transition:all 0.3s}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+#mob-nav{position:fixed;top:var(--nav-h);left:0;right:0;background:rgba(253,250,245,0.98);backdrop-filter:blur(20px);padding:20px 32px 32px;border-bottom:1px solid var(--border);transform:translateY(-110%);transition:transform 0.4s var(--ease);z-index:998}
+#mob-nav.open{transform:translateY(0)}
+#mob-nav a{display:block;padding:13px 0;font-size:1rem;color:var(--mid);border-bottom:1px solid var(--border)}
+#mob-nav a:hover{color:var(--maroon)}
+.mob-btns{display:flex;gap:10px;margin-top:20px}
+.mob-btns .btn-client-nav,.mob-btns .btn-wa-nav{flex:1;text-align:center;justify-content:center}
+
+/* ── HERO ── */
+#hero{min-height:100vh;padding-top:var(--nav-h);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;overflow:hidden;background:var(--cream);position:relative}
+.hero-left{padding:80px 64px 80px 80px;position:relative;z-index:2}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:0.72rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:28px}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--gold)}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,5.5vw,5.2rem);font-weight:300;line-height:1.05;color:var(--dark);margin-bottom:28px;letter-spacing:-0.5px}
+.hero-h1 strong{font-weight:600;color:var(--maroon)}
+.hero-h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:1rem;color:var(--mid);max-width:420px;line-height:1.8;margin-bottom:44px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn-prim{background:var(--maroon);color:#fff;padding:15px 32px;border-radius:4px;font-size:0.9rem;font-weight:600;transition:all 0.3s;letter-spacing:0.5px;display:inline-flex;align-items:center;gap:8px}
+.btn-prim:hover{background:var(--maroon-deep);transform:translateY(-2px);box-shadow:0 10px 32px rgba(128,0,32,0.28)}
+.btn-sec{background:transparent;color:var(--maroon);padding:14px 32px;border-radius:4px;font-size:0.9rem;font-weight:600;border:1.5px solid var(--maroon);transition:all 0.3s;display:inline-flex;align-items:center;gap:8px}
+.btn-sec:hover{background:var(--maroon);color:#fff;transform:translateY(-2px)}
+.hero-right{position:relative;height:100vh;overflow:hidden}
+.hero-right img{width:100%;height:100%;object-fit:cover;filter:brightness(0.88)}
+.hero-right-ph{width:100%;height:100%;background:linear-gradient(135deg,#c4a0b0,#800020);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:4rem}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,var(--cream) 0%,transparent 40%)}
+.hero-tag{position:absolute;bottom:48px;right:48px;background:rgba(253,250,245,0.95);backdrop-filter:blur(12px);border-radius:var(--r);padding:20px 24px;border:1px solid var(--border);box-shadow:0 16px 48px rgba(0,0,0,0.12)}
+.ht-label{font-size:0.68rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--light-text)}
+.ht-val{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;color:var(--maroon);line-height:1}
+.ht-sub{font-size:0.78rem;color:var(--mid);margin-top:2px}
+.hero-tag2{position:absolute;top:48px;left:48px;background:var(--maroon);border-radius:var(--r);padding:18px 22px;animation:floatY 4s ease-in-out infinite}
+.ht2-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--gold);line-height:1}
+.ht2-sub{font-size:0.72rem;color:rgba(255,255,255,0.7);margin-top:2px}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* STATS BAR */
+.stats-bar{background:var(--maroon);padding:36px 80px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;position:relative}
+.stats-bar::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--maroon-deep),var(--maroon),var(--maroon-deep))}
+.stat-item{text-align:center;padding:0 20px;position:relative;z-index:1}
+.stat-item:not(:last-child)::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);height:40px;width:1px;background:rgba(255,255,255,0.15)}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:600;color:var(--gold);line-height:1}
+.stat-l{font-size:0.78rem;color:rgba(255,255,255,0.65);margin-top:4px;letter-spacing:0.5px}
+
+/* ── SECTION BASE ── */
+section{padding:100px 80px}
+.container{max-width:1200px;margin:0 auto}
+.s-tag{display:inline-block;font-size:0.68rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:300;color:var(--dark);line-height:1.15;margin-bottom:16px}
+.s-title strong{font-weight:600;color:var(--maroon)}
+.s-rule{width:48px;height:1px;background:linear-gradient(90deg,var(--maroon),var(--gold));margin-bottom:16px}
+.s-sub{font-size:0.95rem;color:var(--mid);max-width:520px;line-height:1.8}
+.s-head{margin-bottom:64px}
+.s-head.c{text-align:center}
+.s-head.c .s-sub{margin:0 auto}
+.s-head.c .s-rule{margin-left:auto;margin-right:auto}
+
+/* ── ABOUT ── */
+#about{background:var(--off-white);padding:100px 0}
+.about-wrap{max-width:1200px;margin:0 auto;padding:0 80px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-img-col{position:relative}
+.about-main{border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;position:relative}
+.about-main img{width:100%;height:100%;object-fit:cover}
+.about-main-ph{width:100%;height:100%;background:linear-gradient(160deg,#d4b0b8,#800020);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:3rem}
+.about-accent{position:absolute;bottom:-24px;right:-24px;background:var(--maroon);color:#fff;border-radius:var(--r);padding:28px 32px;text-align:center}
+.aa-n{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:600;color:var(--gold);line-height:1}
+.aa-l{font-size:0.75rem;color:rgba(255,255,255,0.7);margin-top:4px}
+.about-text-col{}
+.about-p{font-size:0.95rem;color:var(--mid);line-height:1.9;margin-bottom:20px}
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0}
+.val-item{display:flex;align-items:flex-start;gap:12px;padding:16px;background:var(--cream);border-radius:var(--r);border:1px solid var(--border)}
+.val-dot{width:8px;height:8px;background:var(--maroon);border-radius:50%;margin-top:6px;flex-shrink:0}
+.val-name{font-size:0.88rem;font-weight:600;color:var(--dark)}
+.val-desc{font-size:0.78rem;color:var(--light-text);margin-top:2px}
+.ceo-strip{display:flex;align-items:center;gap:16px;background:var(--cream);border-radius:var(--r);padding:20px;border:1px solid var(--border);margin-top:28px}
+.ceo-img{width:58px;height:58px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);flex-shrink:0}
+.ceo-img img{width:100%;height:100%;object-fit:cover}
+.ceo-img-ph{width:100%;height:100%;background:var(--maroon);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.3rem}
+.ceo-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--dark)}
+.ceo-role{font-size:0.75rem;color:var(--gold);letter-spacing:1px;text-transform:uppercase}
+.ceo-quote{font-size:0.83rem;color:var(--mid);font-style:italic;margin-top:4px;line-height:1.5}
+
+/* ── SERVICES ── */
+#services{background:var(--cream)}
+.svcs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.svc-card{background:var(--cream);padding:36px 32px;transition:all 0.35s var(--ease);cursor:default;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--maroon),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform 0.35s var(--ease)}
+.svc-card:hover{background:var(--off-white);transform:translateY(-2px)}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:rgba(128,0,32,0.08);line-height:1;margin-bottom:16px;transition:color 0.3s}
+.svc-card:hover .svc-num{color:rgba(128,0,32,0.15)}
+.svc-icon{width:44px;height:44px;background:rgba(128,0,32,0.06);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;transition:all 0.3s}
+.svc-card:hover .svc-icon{background:var(--maroon)}
+.svc-icon svg{width:20px;height:20px;fill:var(--maroon);transition:fill 0.3s}
+.svc-card:hover .svc-icon svg{fill:#fff}
+.svc-name{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:var(--dark);margin-bottom:10px}
+.svc-desc{font-size:0.85rem;color:var(--mid);line-height:1.7}
+
+/* ── PROPERTIES ── */
+#properties{background:var(--off-white);padding:100px 0}
+.props-wrap{max-width:1200px;margin:0 auto;padding:0 80px}
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:48px;align-items:center}
+.filter-pill{padding:8px 20px;border-radius:40px;font-size:0.82rem;font-weight:500;background:var(--cream);border:1.5px solid var(--border);color:var(--mid);cursor:pointer;transition:all 0.25s}
+.filter-pill.active,.filter-pill:hover{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.props-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:28px}
+.prop-card{background:var(--cream);border-radius:var(--r);overflow:hidden;border:1px solid var(--border);transition:all 0.35s var(--ease)}
+.prop-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(128,0,32,0.12)}
+.prop-img-w{position:relative;aspect-ratio:16/10;overflow:hidden}
+.prop-img-w img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s var(--ease)}
+.prop-card:hover .prop-img-w img{transform:scale(1.05)}
+.prop-img-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:rgba(255,255,255,0.4)}
+.prop-badge{position:absolute;top:14px;left:14px;padding:4px 12px;border-radius:40px;font-size:0.7rem;font-weight:700;letter-spacing:0.5px;text-transform:uppercase}
+.pb-sale{background:var(--maroon);color:#fff}
+.pb-avail{background:#22C55E;color:#fff}
+.prop-body{padding:22px 24px}
+.prop-price{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--maroon);margin-bottom:4px}
+.prop-name{font-size:0.95rem;font-weight:600;color:var(--dark);margin-bottom:4px}
+.prop-loc{font-size:0.8rem;color:var(--light-text);display:flex;align-items:center;gap:4px;margin-bottom:16px}
+.prop-meta{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--border);margin-bottom:14px}
+.pm-item{font-size:0.78rem;color:var(--mid);display:flex;align-items:center;gap:5px}
+.prop-acts{display:flex;gap:10px}
+.btn-det{flex:1;background:var(--maroon);color:#fff;padding:10px;border-radius:6px;font-size:0.83rem;font-weight:600;text-align:center;transition:background 0.25s}
+.btn-det:hover{background:var(--maroon-deep)}
+.btn-wap{background:rgba(34,197,94,0.1);color:#16a34a;padding:10px 14px;border-radius:6px;font-size:0.83rem;border:1.5px solid rgba(34,197,94,0.25);transition:all 0.25s;display:flex;align-items:center;gap:5px}
+.btn-wap:hover{background:#22C55E;color:#fff;border-color:#22C55E}
+
+/* ── WHY ── */
+#why{background:var(--maroon);padding:100px 80px}
+.why-inner{max-width:1200px;margin:0 auto}
+#why .s-tag{color:var(--gold-light)}
+#why .s-title{color:#fff}
+#why .s-rule{background:linear-gradient(90deg,var(--gold),rgba(201,168,76,0.3))}
+#why .s-sub{color:rgba(255,255,255,0.65)}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.why-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:var(--r);padding:32px 28px;transition:all 0.35s var(--ease);backdrop-filter:blur(8px)}
+.why-card:hover{background:rgba(255,255,255,0.1);transform:translateY(-4px)}
+.why-icon{width:48px;height:48px;background:rgba(201,168,76,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;transition:all 0.3s}
+.why-card:hover .why-icon{background:var(--gold)}
+.why-icon svg{width:22px;height:22px;fill:var(--gold);transition:fill 0.3s}
+.why-card:hover .why-icon svg{fill:var(--maroon)}
+.why-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:#fff;margin-bottom:8px}
+.why-desc{font-size:0.85rem;color:rgba(255,255,255,0.62);line-height:1.7}
+
+/* ── PROJECTS ── */
+#projects{background:var(--cream)}
+.proj-tabs{display:flex;gap:6px;margin-bottom:48px;border-bottom:1px solid var(--border);padding-bottom:0}
+.ptab{padding:12px 24px;font-size:0.85rem;font-weight:600;color:var(--mid);background:transparent;border-bottom:2px solid transparent;border-radius:0;transition:all 0.25s;letter-spacing:0.3px;margin-bottom:-1px}
+.ptab.act{color:var(--maroon);border-bottom-color:var(--maroon)}
+.ptab:hover:not(.act){color:var(--dark)}
+.ppanel{display:none}
+.ppanel.act{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.pitem{border-radius:var(--r);overflow:hidden;position:relative;aspect-ratio:4/3;cursor:zoom-in}
+.pitem img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s var(--ease)}
+.pitem:hover img{transform:scale(1.07)}
+.pitem-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.35);font-size:2rem}
+.pitem-over{position:absolute;inset:0;background:linear-gradient(0deg,rgba(128,0,32,0.9) 0%,transparent 55%);opacity:0;transition:opacity 0.35s var(--ease);display:flex;align-items:flex-end;padding:20px}
+.pitem:hover .pitem-over{opacity:1}
+.pitem-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:#fff}
+.pitem-loc{font-size:0.75rem;color:rgba(255,255,255,0.7);margin-top:2px}
+
+/* Lightbox */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9990;display:none;align-items:center;justify-content:center}
+#lb.open{display:flex}
+#lb img{max-height:85vh;max-width:90vw;border-radius:var(--r)}
+.lb-x{position:absolute;top:20px;right:20px;width:40px;height:40px;background:var(--maroon);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer}
+
+/* ── TRAINING ── */
+#training{background:var(--off-white);padding:100px 0}
+.train-wrap{max-width:1200px;margin:0 auto;padding:0 80px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.train-modules{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:32px 0}
+.tmod{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--cream);border-radius:var(--r);border:1px solid var(--border);transition:all 0.25s}
+.tmod:hover{border-color:var(--maroon);transform:translateX(4px)}
+.tmod-n{width:26px;height:26px;background:var(--maroon);color:#fff;border-radius:50%;font-size:0.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tmod span{font-size:0.85rem;font-weight:500;color:var(--dark)}
+.event-card{background:var(--maroon);border-radius:16px;padding:40px;color:#fff;position:relative;overflow:hidden}
+.event-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:rgba(255,255,255,0.04);border-radius:50%}
+.ev-head{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--gold);margin-bottom:10px}
+.ev-sub{font-size:0.88rem;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:32px}
+.ev-dets{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.ev-det{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.07);border-radius:8px;padding:12px 16px}
+.ev-det svg{width:18px;height:18px;fill:var(--gold);flex-shrink:0}
+.ev-det-text strong{display:block;font-size:0.68rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px}
+.ev-det-text span{font-size:0.92rem;font-weight:600;color:#fff}
+.btn-reserve{display:block;width:100%;background:var(--gold);color:var(--maroon);padding:15px;border-radius:8px;text-align:center;font-size:0.92rem;font-weight:700;transition:all 0.25s;letter-spacing:0.5px}
+.btn-reserve:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,0.35)}
+
+/* ── SOCIAL ── */
+#social{background:var(--cream)}
+.social-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.s-card{border-radius:14px;padding:28px 20px;text-align:center;transition:all 0.35s var(--ease);display:block;border:1.5px solid transparent;position:relative;overflow:hidden}
+.s-card:hover{transform:translateY(-8px)}
+.s-card .s-ico{font-size:2.4rem;margin-bottom:10px;display:block;position:relative;z-index:1;transition:transform 0.3s var(--ease)}
+.s-card:hover .s-ico{transform:scale(1.15) translateY(-2px)}
+.s-card .s-nm{font-size:0.82rem;font-weight:600;position:relative;z-index:1}
+.s-card .s-hdl{font-size:0.7rem;margin-top:3px;opacity:0.7;position:relative;z-index:1}
+/* 3D-style icon cards */
+.sc-fb{background:linear-gradient(145deg,#2D88FF,#1877F2);color:#fff;box-shadow:0 6px 20px rgba(24,119,242,0.3),inset 0 1px 0 rgba(255,255,255,0.2)}
+.sc-ig{background:linear-gradient(145deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;box-shadow:0 6px 20px rgba(228,64,95,0.3),inset 0 1px 0 rgba(255,255,255,0.2)}
+.sc-li{background:linear-gradient(145deg,#0A8DCC,#0A66C2);color:#fff;box-shadow:0 6px 20px rgba(10,102,194,0.3),inset 0 1px 0 rgba(255,255,255,0.2)}
+.sc-yt{background:linear-gradient(145deg,#FF4444,#FF0000);color:#fff;box-shadow:0 6px 20px rgba(255,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.2)}
+.sc-tt{background:linear-gradient(145deg,#444,#000);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.15)}
+.sc-x{background:linear-gradient(145deg,#555,#111);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.15)}
+.sc-tg{background:linear-gradient(145deg,#3FBBEF,#24A1DE);color:#fff;box-shadow:0 6px 20px rgba(36,161,222,0.3),inset 0 1px 0 rgba(255,255,255,0.2)}
+.sc-wa{background:linear-gradient(145deg,#3EDE7F,#25D366);color:#fff;box-shadow:0 6px 20px rgba(37,211,102,0.3),inset 0 1px 0 rgba(255,255,255,0.2)}
+
+/* ── TESTIMONIALS ── */
+#testimonials{background:var(--off-white)}
+.testi-container{position:relative;overflow:hidden;max-width:700px;margin:0 auto}
+.testi-track{display:flex;transition:transform 0.6s var(--ease)}
+.testi-slide{min-width:100%}
+.testi-card{background:var(--cream);border-radius:16px;padding:44px;border:1px solid var(--border)}
+.tq{font-family:'Cormorant Garamond',serif;font-size:5rem;color:var(--maroon);opacity:0.12;line-height:0.8;margin-bottom:8px}
+.tt{font-size:1.02rem;color:var(--mid);line-height:1.9;font-style:italic;margin-bottom:28px}
+.tbot{display:flex;align-items:center;gap:16px}
+.tav{width:52px;height:52px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);flex-shrink:0}
+.tav img{width:100%;height:100%;object-fit:cover}
+.tav-ph{width:100%;height:100%;background:linear-gradient(135deg,var(--maroon),var(--gold));display:flex;align-items:center;justify-content:center;color:#fff}
+.tn{font-weight:600;font-size:0.92rem;color:var(--dark)}
+.tl{font-size:0.78rem;color:var(--light-text)}
+.tstars{color:var(--gold);font-size:0.8rem;margin-top:3px}
+.tcontrols{display:flex;justify-content:center;gap:8px;margin-top:24px}
+.tdot{width:7px;height:7px;border-radius:50%;background:var(--border);border:none;cursor:pointer;transition:all 0.25s}
+.tdot.act{background:var(--maroon);width:22px;border-radius:4px}
+.tarrows{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.tarr{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--border);background:transparent;color:var(--mid);display:flex;align-items:center;justify-content:center;transition:all 0.25s;font-size:0.9rem;cursor:pointer}
+.tarr:hover{border-color:var(--maroon);color:var(--maroon)}
+
+/* ── CONTACT ── */
+#contact{background:var(--cream);padding:100px 0}
+.contact-wrap{max-width:1200px;margin:0 auto;padding:0 80px;display:grid;grid-template-columns:1fr 1.5fr;gap:72px}
+.ci-item{display:flex;gap:16px;align-items:flex-start;margin-bottom:28px}
+.ci-ico{width:42px;height:42px;background:rgba(128,0,32,0.06);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.ci-ico svg{width:18px;height:18px;fill:var(--maroon)}
+.ci-lbl{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--light-text);margin-bottom:4px}
+.ci-val{font-size:0.9rem;color:var(--dark)}
+.ci-val a{color:var(--dark);transition:color 0.2s}
+.ci-val a:hover{color:var(--maroon)}
+.cform{background:var(--off-white);border-radius:16px;padding:40px;border:1px solid var(--border)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fg{margin-bottom:18px}
+.fg label{display:block;font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--light-text);margin-bottom:7px}
+.fg input,.fg select,.fg textarea{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:8px;background:var(--cream);color:var(--dark);font-family:'DM Sans',sans-serif;font-size:0.9rem;transition:border-color 0.25s;outline:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--maroon)}
+.fg textarea{resize:vertical;min-height:120px}
+.btn-submit{width:100%;background:var(--maroon);color:#fff;padding:15px;border-radius:8px;font-size:0.95rem;font-weight:600;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-submit:hover{background:var(--maroon-deep);transform:translateY(-1px);box-shadow:0 8px 24px rgba(128,0,32,0.25)}
+.fsuc{background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.3);border-radius:8px;padding:14px 18px;color:#16a34a;font-size:0.88rem;font-weight:600;display:none;align-items:center;gap:8px;margin-top:14px}
+.fsuc.show{display:flex}
+
+/* ── MODAL ── */
+#modal{position:fixed;inset:0;background:rgba(26,20,16,0.65);z-index:9000;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
+#modal.open{display:flex}
+.mbox{background:var(--cream);border-radius:20px;padding:48px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;animation:mup 0.4s var(--ease) both;position:relative}
+@keyframes mup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.mclose{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;background:var(--off-white);border:1px solid var(--border);color:var(--mid);display:flex;align-items:center;justify-content:center;transition:all 0.25s;font-size:1rem}
+.mclose:hover{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.mtitle{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--maroon);margin-bottom:6px}
+.msub{font-size:0.87rem;color:var(--mid);margin-bottom:32px}
+
+/* ── FOOTER ── */
+#footer{background:var(--dark);color:rgba(255,255,255,0.6)}
+.ft{max-width:1200px;margin:0 auto;padding:72px 80px 40px;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px}
+.fb-logo{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.fb-logo-box{width:36px;height:36px;background:var(--maroon);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;color:var(--gold);font-weight:700;font-size:1rem}
+.fb-logo-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:#fff}
+.fb-desc{font-size:0.84rem;line-height:1.8;margin-bottom:22px}
+.ft-socials{display:flex;gap:8px;flex-wrap:wrap}
+.fts{width:32px;height:32px;border-radius:6px;background:rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;font-size:0.85rem;color:rgba(255,255,255,0.6);transition:all 0.25s;text-decoration:none}
+.fts:hover{background:var(--maroon);color:#fff;transform:translateY(-2px)}
+.ft-title{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:#fff;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.07)}
+.ft-links{display:flex;flex-direction:column;gap:8px}
+.ft-links a{font-size:0.84rem;transition:color 0.2s}
+.ft-links a:hover{color:var(--gold)}
+.ft-ci{display:flex;gap:10px;margin-bottom:14px;align-items:flex-start}
+.ft-ci svg{width:14px;height:14px;fill:var(--gold);flex-shrink:0;margin-top:4px}
+.ft-ci span,.ft-ci a{font-size:0.82rem}
+.ft-ci a:hover{color:var(--gold)}
+.ft-bot{border-top:1px solid rgba(255,255,255,0.07);padding:22px 80px;max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;flex-wrap:wrap;gap:8px}
+.ft-bot a{color:var(--gold)}
+
+/* ── FLOATS ── */
+.floats{position:fixed;bottom:28px;right:28px;z-index:900;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.fl{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;box-shadow:0 4px 18px rgba(0,0,0,0.18);transition:all 0.3s;text-decoration:none}
+.fl:hover{transform:scale(1.12)}
+.fl-wa{background:linear-gradient(145deg,#3EDE7F,#25D366);color:#fff;box-shadow:0 6px 20px rgba(37,211,102,0.4)}
+.fl-call{background:var(--maroon);color:#fff}
+.fl-top{background:var(--dark);color:#fff;opacity:0;pointer-events:none}
+.fl-top.show{opacity:1;pointer-events:all}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease)}
+.fade-left{opacity:0;transform:translateX(-28px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease)}
+.fade-right{opacity:0;transform:translateX(28px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease)}
+.vis{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  #hero{grid-template-columns:1fr}
+  .hero-left{padding:80px 48px;text-align:center}
+  .hero-sub{margin-left:auto;margin-right:auto}
+  .hero-actions{justify-content:center}
+  .hero-right{height:50vw;min-height:300px}
+  .hero-overlay{background:linear-gradient(180deg,var(--cream) 0%,transparent 30%)}
+  .hero-tag{bottom:24px;right:24px}
+  .hero-tag2{top:24px;left:24px}
+  .stats-bar{padding:36px 40px}
+  section{padding:80px 40px}
+  #about,#training,#contact{padding:80px 0}
+  .about-wrap,.train-wrap,.contact-wrap,.props-wrap{padding:0 40px}
+  .ft{grid-template-columns:1fr 1fr;padding:60px 40px 32px}
+  .ft-bot{padding:22px 40px}
+  #why{padding:80px 40px}
+  .why-inner{padding:0}
+}
+@media(max-width:768px){
+  #hero{grid-template-columns:1fr}
+  .hero-left{padding:60px 24px}
+  .stats-bar{grid-template-columns:repeat(2,1fr);padding:32px 24px;gap:20px}
+  .stat-item::after{display:none}
+  section{padding:64px 24px}
+  #about,#training,#contact{padding:64px 0}
+  .about-wrap,.train-wrap,.contact-wrap,.props-wrap{padding:0 24px;grid-template-columns:1fr;gap:48px}
+  .about-accent{right:-10px;bottom:-10px}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .ft{grid-template-columns:1fr;padding:48px 24px 24px}
+  .ft-bot{padding:18px 24px;flex-direction:column;text-align:center}
+  .frow{grid-template-columns:1fr}
+  #why{padding:64px 24px}
+  .train-modules{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .hero-h1{font-size:2.8rem}
+  .props-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-emblem">CRESCITE <span>PROPERTIES</span></div>
+  <div class="loader-line"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <div class="nav-w">
+    <a href="#hero" class="nav-logo">
+      <img src="logocrescite.PNG" alt="Crescite Properties" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="logo-ph" style="display:none">CP</div>
+      <span class="nav-name">Crescite Properties</span>
+    </a>
+    <div class="nav-links">
+      <a href="#hero" class="act">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#properties">Properties</a>
+      <a href="#training">Training</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="https://api.whatsapp.com/send?phone=2349160056873" target="_blank" class="btn-wa-nav">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.5l5.797-1.52A11.932 11.932 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.659-.497-5.193-1.367l-.372-.22-3.44.902.921-3.355-.241-.386A9.937 9.937 0 012 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10z"/></svg>
+        WhatsApp
+      </a>
+      <button class="btn-client-nav" onclick="openModal()">Enquire Now</button>
+    </div>
+    <button class="hamburger" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div id="mob-nav">
+  <a href="#hero" onclick="closeMob()">Home</a>
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#properties" onclick="closeMob()">Properties</a>
+  <a href="#training" onclick="closeMob()">Training</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <div class="mob-btns">
+    <button class="btn-client-nav" onclick="closeMob();openModal()">Enquire Now</button>
+    <a href="https://api.whatsapp.com/send?phone=2349160056873" target="_blank" class="btn-wa-nav">WhatsApp</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left fade-left">
+    <div class="hero-eyebrow">Safe · Secure · Trusted</div>
+    <h1 class="hero-h1">
+      <strong>Buy. Build.</strong><br>
+      Invest with<br>
+      <em>Confidence.</em>
+    </h1>
+    <p class="hero-sub">Premier real estate development, property sales, construction, leasing & professional training in Rivers State and beyond.</p>
+    <div class="hero-actions">
+      <a href="#properties" class="btn-prim">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        View Properties
+      </a>
+      <button class="btn-sec" onclick="openModal()">Become an Investor</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="massivehouse.PNG" alt="Luxury Property" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+    <div class="hero-right-ph" style="display:none">🏛</div>
+    <div class="hero-overlay"></div>
+    <div class="hero-tag">
+      <div class="ht-label">Available Now</div>
+      <div class="ht-val">₦45M</div>
+      <div class="ht-sub">5-Bed Duplex · GRA Phase 2</div>
+    </div>
+    <div class="hero-tag2">
+      <div class="ht2-num">10+</div>
+      <div class="ht2-sub">Years of Excellence</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item fade-up">
+    <div class="stat-n" data-t="10000">0+</div>
+    <div class="stat-l">Properties Sold</div>
+  </div>
+  <div class="stat-item fade-up" style="transition-delay:0.1s">
+    <div class="stat-n" data-t="5000">0+</div>
+    <div class="stat-l">Happy Clients</div>
+  </div>
+  <div class="stat-item fade-up" style="transition-delay:0.2s">
+    <div class="stat-n" data-t="50">0+</div>
+    <div class="stat-l">Projects Completed</div>
+  </div>
+  <div class="stat-item fade-up" style="transition-delay:0.3s">
+    <div class="stat-n" data-t="15">0+</div>
+    <div class="stat-l">Estates Developed</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-img-col fade-left">
+      <div class="about-main">
+        <img src="centerhouse2.jpg" alt="Crescite Properties" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="about-main-ph" style="display:none">🏢</div>
+      </div>
+      <div class="about-accent">
+        <div class="aa-n">10+</div>
+        <div class="aa-l">Years of Excellence</div>
+      </div>
+    </div>
+    <div class="about-text-col fade-right">
+      <div class="s-tag">About Us</div>
+      <h2 class="s-title">Your Partner in <strong>Growth & Safety</strong></h2>
+      <div class="s-rule"></div>
+      <p class="about-p">Crescite Properties, operating under <strong>Crescite Global Services Ltd</strong>, is a premier real estate and construction company headquartered in Port Harcourt, Rivers State. We deliver safe, secure, and trusted property solutions that empower individuals, families, and businesses to grow.</p>
+      <p class="about-p"><strong>Mission:</strong> To provide exceptional real estate services that exceed client expectations through integrity, innovation, and professionalism. <strong>Vision:</strong> To be the most trusted real estate brand in Nigeria.</p>
+      <div class="values-grid">
+        <div class="val-item"><div class="val-dot"></div><div><div class="val-name">Integrity</div><div class="val-desc">Honest dealings always</div></div></div>
+        <div class="val-item"><div class="val-dot"></div><div><div class="val-name">Excellence</div><div class="val-desc">Premium quality standards</div></div></div>
+        <div class="val-item"><div class="val-dot"></div><div><div class="val-name">Trust</div><div class="val-desc">Client-first approach</div></div></div>
+        <div class="val-item"><div class="val-dot"></div><div><div class="val-name">Innovation</div><div class="val-desc">Modern solutions</div></div></div>
+      </div>
+      <div class="ceo-strip">
+        <div class="ceo-img">
+          <img src="ceo.PNG" alt="Prince Charles Osere" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="ceo-img-ph" style="display:none">👤</div>
+        </div>
+        <div>
+          <div class="ceo-name">Prince Charles Osere</div>
+          <div class="ceo-role">Managing Director / CEO</div>
+          <div class="ceo-quote">"We don't just sell properties — we build futures and create legacies."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="s-head c fade-up">
+      <div class="s-tag">Our Services</div>
+      <h2 class="s-title">What We <strong>Offer</strong></h2>
+      <div class="s-rule"></div>
+      <p class="s-sub">Comprehensive real estate and construction solutions tailored to your needs.</p>
+    </div>
+    <div class="svcs-grid">
+      <div class="svc-card fade-up">
+        <div class="svc-num">01</div>
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+        <div class="svc-name">Property Sales</div>
+        <p class="svc-desc">Buy or sell residential and commercial properties with full legal documentation and professional guidance.</p>
+      </div>
+      <div class="svc-card fade-up" style="transition-delay:0.06s">
+        <div class="svc-num">02</div>
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M17 11H7V9h10v2zm2-7H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm0 16H5V6h14v14z"/></svg></div>
+        <div class="svc-name">Apartments</div>
+        <p class="svc-desc">Luxury and affordable apartment options across Port Harcourt in prime locations.</p>
+      </div>
+      <div class="svc-card fade-up" style="transition-delay:0.12s">
+        <div class="svc-num">03</div>
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg></div>
+        <div class="svc-name">Construction</div>
+        <p class="svc-desc">From foundation to finishing, we deliver residential and commercial projects on time and within budget.</p>
+      </div>
+      <div class="svc-card fade-up" style="transition-delay:0.18s">
+        <div class="svc-num">04</div>
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M19.15 8.128c-.38-.185-1.285-.528-2.185-.528-.623 0-1.15.16-1.573.477-.414.308-.639.752-.639 1.253 0 .501.225.944.64 1.253.423.316.95.476 1.572.476.9 0 1.807-.343 2.185-.528V8.128zm-7.15-1.75H4.998v9.244H12V6.378z"/></svg></div>
+        <div class="svc-name">Equipment Leasing</div>
+        <p class="svc-desc">Excavators, cranes, bulldozers and heavy machinery at competitive rates.</p>
+      </div>
+      <div class="svc-card fade-up" style="transition-delay:0.24s">
+        <div class="svc-num">05</div>
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></div>
+        <div class="svc-name">Vehicle Leasing</div>
+        <p class="svc-desc">Corporate and personal vehicle leasing including SUVs and commercial vehicles.</p>
+      </div>
+      <div class="svc-card fade-up" style="transition-delay:0.30s">
+        <div class="svc-num">06</div>
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg></div>
+        <div class="svc-name">Procurement</div>
+        <p class="svc-desc">End-to-end procurement of building materials and construction equipment from trusted suppliers.</p>
+      </div>
+      <div class="svc-card fade-up" style="transition-delay:0.36s">
+        <div class="svc-num">07</div>
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+        <div class="svc-name">HSE & Safety</div>
+        <p class="svc-desc">HSE consulting, site safety audits, risk assessment and compliance management.</p>
+      </div>
+      <div class="svc-card fade-up" style="transition-delay:0.42s">
+        <div class="svc-num">08</div>
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg></div>
+        <div class="svc-name">Investment Advisory</div>
+        <p class="svc-desc">Expert guidance on real estate investment, ROI analysis, and portfolio management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPERTIES -->
+<section id="properties">
+  <div class="props-wrap">
+    <div class="s-head fade-up">
+      <div class="s-tag">Properties</div>
+      <h2 class="s-title">Featured <strong>Listings</strong></h2>
+      <div class="s-rule"></div>
+      <p class="s-sub">Curated, verified properties across Rivers State.</p>
+    </div>
+    <div class="filter-row fade-up">
+      <button class="filter-pill active" onclick="filterProps(this,'all')">All</button>
+      <button class="filter-pill" onclick="filterProps(this,'duplex')">Duplex</button>
+      <button class="filter-pill" onclick="filterProps(this,'apartment')">Apartment</button>
+      <button class="filter-pill" onclick="filterProps(this,'land')">Land</button>
+      <button class="filter-pill" onclick="filterProps(this,'bungalow')">Bungalow</button>
+    </div>
+    <div class="props-grid" id="propsGrid">
+      <div class="prop-card fade-up" data-cat="duplex">
+        <div class="prop-img-w">
+          <img src="property1.PNG" alt="5-Bedroom Luxury Duplex" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="prop-img-ph" style="background:linear-gradient(135deg,#c8a0b0,#800020);display:none">🏠</div>
+          <span class="prop-badge pb-sale">For Sale</span>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">₦45,000,000</div>
+          <div class="prop-name">5-Bedroom Luxury Duplex</div>
+          <div class="prop-loc">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--maroon)"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            GRA Phase 2, Port Harcourt
+          </div>
+          <div class="prop-meta">
+            <span class="pm-item">🛏 5 Beds</span>
+            <span class="pm-item">🚿 4 Baths</span>
+            <span class="pm-item">📐 450 sqm</span>
+          </div>
+          <div class="prop-acts">
+            <a href="#contact" class="btn-det">View Details</a>
+            <a href="https://api.whatsapp.com/send?phone=2349160056873&text=I'm interested in the 5-Bed Duplex GRA Phase 2" target="_blank" class="btn-wap">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.5l5.797-1.52A11.932 11.932 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.659-.497-5.193-1.367l-.372-.22-3.44.902.921-3.355-.241-.386A9.937 9.937 0 012 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10z"/></svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="prop-card fade-up" style="transition-delay:0.1s" data-cat="apartment">
+        <div class="prop-img-w">
+          <img src="property2.PNG" alt="3-Bedroom Apartment" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="prop-img-ph" style="background:linear-gradient(135deg,#8b6070,#4a2030);display:none">🏢</div>
+          <span class="prop-badge pb-avail">Available</span>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">₦18,500,000</div>
+          <div class="prop-name">3-Bedroom Apartment</div>
+          <div class="prop-loc"><svg width="12" height="12" viewBox="0 0 24 24" fill="var(--maroon)"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Rumuola, Port Harcourt</div>
+          <div class="prop-meta"><span class="pm-item">🛏 3 Beds</span><span class="pm-item">🚿 3 Baths</span><span class="pm-item">📐 210 sqm</span></div>
+          <div class="prop-acts">
+            <a href="#contact" class="btn-det">View Details</a>
+            <a href="https://api.whatsapp.com/send?phone=2349160056873&text=I'm interested in the 3-Bed Apartment Rumuola" target="_blank" class="btn-wap"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.5l5.797-1.52A11.932 11.932 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.659-.497-5.193-1.367l-.372-.22-3.44.902.921-3.355-.241-.386A9.937 9.937 0 012 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10z"/></svg> WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div class="prop-card fade-up" style="transition-delay:0.2s" data-cat="land">
+        <div class="prop-img-w">
+          <img src="ads.PNG" alt="Commercial Land" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="prop-img-ph" style="background:linear-gradient(135deg,#a08060,#604020);display:none">🗺</div>
+          <span class="prop-badge pb-sale">For Sale</span>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">₦65,000,000</div>
+          <div class="prop-name">Commercial Land (1,200 sqm)</div>
+          <div class="prop-loc"><svg width="12" height="12" viewBox="0 0 24 24" fill="var(--maroon)"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Trans Amadi, Port Harcourt</div>
+          <div class="prop-meta"><span class="pm-item">📐 1,200 sqm</span><span class="pm-item">📄 C of O</span><span class="pm-item">📍 Corner Piece</span></div>
+          <div class="prop-acts">
+            <a href="#contact" class="btn-det">View Details</a>
+            <a href="https://api.whatsapp.com/send?phone=2349160056873&text=I'm interested in the Land at Trans Amadi" target="_blank" class="btn-wap"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.5l5.797-1.52A11.932 11.932 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.659-.497-5.193-1.367l-.372-.22-3.44.902.921-3.355-.241-.386A9.937 9.937 0 012 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10z"/></svg> WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="why-inner">
+    <div class="s-head c fade-up">
+      <div class="s-tag">Why Choose Us</div>
+      <h2 class="s-title">Why Crescite <strong style="color:var(--gold)">Properties</strong></h2>
+      <div class="s-rule"></div>
+      <p class="s-sub">We stand apart through integrity, expertise, and an unwavering commitment to your success.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up"><div class="why-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="why-name">100% Verified Properties</div><p class="why-desc">Every listing undergoes rigorous verification. No encumbrances, no legal issues — just clean, safe investments.</p></div>
+      <div class="why-card fade-up" style="transition-delay:0.1s"><div class="why-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg></div><div class="why-name">Trusted Documentation</div><p class="why-desc">C of O, Survey Plans, Deed of Assignment — we handle all documentation to protect your investment.</p></div>
+      <div class="why-card fade-up" style="transition-delay:0.2s"><div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div><div class="why-name">Professional Team</div><p class="why-desc">Certified engineers, architects and construction experts delivering world-class projects on time.</p></div>
+      <div class="why-card fade-up" style="transition-delay:0.3s"><div class="why-icon"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></div><div class="why-name">Flexible Payment Plans</div><p class="why-desc">Convenient installment options, mortgage support and rent-to-own plans designed for everyone.</p></div>
+      <div class="why-card fade-up" style="transition-delay:0.4s"><div class="why-icon"><svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg></div><div class="why-name">Safe Investments</div><p class="why-desc">Our advisors help you maximise returns while minimising risk in Nigeria's most trusted asset class.</p></div>
+      <div class="why-card fade-up" style="transition-delay:0.5s"><div class="why-icon"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></div><div class="why-name">24/7 Client Support</div><p class="why-desc">Our dedicated team is always available via phone, WhatsApp, and email to guide you at every step.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="s-head fade-up">
+      <div class="s-tag">Our Work</div>
+      <h2 class="s-title">Project <strong>Gallery</strong></h2>
+      <div class="s-rule"></div>
+      <p class="s-sub">Showcasing our portfolio of delivered excellence across Rivers State.</p>
+    </div>
+    <div class="proj-tabs">
+      <button class="ptab act" onclick="showTab('comp',this)">Completed</button>
+      <button class="ptab" onclick="showTab('ongoing',this)">Ongoing</button>
+      <button class="ptab" onclick="showTab('future',this)">Upcoming</button>
+    </div>
+    <div class="ppanel act" id="tab-comp">
+      <div class="pitem fade-up" onclick="openLb('centerhouse2.jpg','Crescite Estate Phase 1')">
+        <img src="centerhouse2.jpg" alt="Project" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="pitem-ph" style="background:linear-gradient(135deg,#800020,#3a0010);display:none">🏢</div>
+        <div class="pitem-over"><div><div class="pitem-name">Crescite Estate Phase 1</div><div class="pitem-loc">GRA, Port Harcourt</div></div></div>
+      </div>
+      <div class="pitem fade-up" style="transition-delay:0.1s" onclick="openLb('massivehouse.PNG','Palm View Apartments')">
+        <img src="massivehouse.PNG" alt="Project" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="pitem-ph" style="background:linear-gradient(135deg,#402060,#100020);display:none">🏛</div>
+        <div class="pitem-over"><div><div class="pitem-name">Palm View Apartments</div><div class="pitem-loc">Trans Amadi</div></div></div>
+      </div>
+      <div class="pitem fade-up" style="transition-delay:0.2s" onclick="openLb('about-team.PNG','Rumuola Commercial Complex')">
+        <img src="about-team.PNG" alt="Project" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="pitem-ph" style="background:linear-gradient(135deg,#204060,#081828);display:none">🏗</div>
+        <div class="pitem-over"><div><div class="pitem-name">Rumuola Complex</div><div class="pitem-loc">Rumuola</div></div></div>
+      </div>
+      <div class="pitem fade-up" style="transition-delay:0.3s" onclick="openLb('hero-house.jpg','Royal Court Duplex')">
+        <img src="hero-house.jpg" alt="Project" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="pitem-ph" style="background:linear-gradient(135deg,#604020,#201000);display:none">🏠</div>
+        <div class="pitem-over"><div><div class="pitem-name">Royal Court Duplex</div><div class="pitem-loc">Woji</div></div></div>
+      </div>
+    </div>
+    <div class="ppanel" id="tab-ongoing">
+      <div class="pitem fade-up" onclick="openLb('massivehouse.PNG','Crescite Estate Phase 2')">
+        <img src="massivehouse.PNG" alt="Ongoing" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="pitem-ph" style="background:linear-gradient(135deg,#C9A84C,#8B7420);display:none">🔨</div>
+        <div class="pitem-over"><div><div class="pitem-name">Crescite Estate Phase 2</div><div class="pitem-loc">Rumuodara — 70% Complete</div></div></div>
+      </div>
+      <div class="pitem fade-up" style="transition-delay:0.1s" onclick="openLb('centerhouse2.jpg','Airport Road Development')">
+        <img src="centerhouse2.jpg" alt="Ongoing" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="pitem-ph" style="background:linear-gradient(135deg,#c08030,#604010);display:none">🏗</div>
+        <div class="pitem-over"><div><div class="pitem-name">Airport Road Development</div><div class="pitem-loc">KM 10 — 45% Complete</div></div></div>
+      </div>
+    </div>
+    <div class="ppanel" id="tab-future">
+      <div class="pitem fade-up" onclick="openLb('massivehouse.PNG','Crescite Towers 2026')">
+        <img src="massivehouse.PNG" alt="Future" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="pitem-ph" style="background:linear-gradient(135deg,#405080,#101830);display:none">🏙</div>
+        <div class="pitem-over"><div><div class="pitem-name">Crescite Towers</div><div class="pitem-loc">Coming 2026 · Port Harcourt</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="lb" onclick="closeLb()"><img id="lb-img" src="" alt=""/><div class="lb-x" onclick="closeLb()">✕</div></div>
+
+<!-- TRAINING -->
+<section id="training">
+  <div class="train-wrap">
+    <div class="fade-left">
+      <div class="s-tag">Professional Training</div>
+      <h2 class="s-title">The Realtor's <strong>Edge</strong></h2>
+      <div class="s-rule"></div>
+      <p class="s-sub" style="margin-bottom:0">Connect. Learn. Grow. Be a Realtor People Trust.</p>
+      <p style="font-size:0.9rem;color:var(--mid);margin-top:14px;line-height:1.9">Our flagship programme equips aspiring and experienced realtors with the skills, strategies and mindset needed to excel in today's competitive property market.</p>
+      <div class="train-modules">
+        <div class="tmod"><div class="tmod-n">01</div><span>Client Approach</span></div>
+        <div class="tmod"><div class="tmod-n">02</div><span>Property Listings</span></div>
+        <div class="tmod"><div class="tmod-n">03</div><span>Market Insight</span></div>
+        <div class="tmod"><div class="tmod-n">04</div><span>Handling Objections</span></div>
+        <div class="tmod"><div class="tmod-n">05</div><span>Work Smarter</span></div>
+        <div class="tmod"><div class="tmod-n">06</div><span>Deal Closing</span></div>
+      </div>
+      <a href="#contact" class="btn-prim" style="display:inline-flex">Enquire About Training</a>
+    </div>
+    <div class="fade-right">
+      <div class="event-card">
+        <div class="ev-head">THE REALTOR'S EDGE</div>
+        <p class="ev-sub">An intensive professional development programme for real estate practitioners who want to stand out, earn more and build a lasting career.</p>
+        <div class="ev-dets">
+          <div class="ev-det"><svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg><div class="ev-det-text"><strong>Date</strong><span>Monday, 04 May 2026</span></div></div>
+          <div class="ev-det"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg><div class="ev-det-text"><strong>Time</strong><span>08:00 AM Prompt</span></div></div>
+          <div class="ev-det"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><div class="ev-det-text"><strong>Venue</strong><span>NNPC Business Plaza, KM 10 Airport Road</span></div></div>
+          <div class="ev-det"><svg viewBox="0 0 24 24"><path d="M20 12.87V4c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v16l4-4h10c1.1 0 2-.9 2-2v-.13c.58-.21 1-.77 1-1.43 0-.66-.42-1.22-1-1.57zM17 12H7v-2h10v2zm0-4H7V6h10v2z"/></svg><div class="ev-det-text"><strong>Seats</strong><span>Limited — Register Now!</span></div></div>
+        </div>
+        <a href="https://api.whatsapp.com/send?phone=2349160056873&text=I want to reserve my seat for The Realtor's Edge training" target="_blank" class="btn-reserve">Reserve Your Seat →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="s-head c fade-up">
+      <div class="s-tag">Testimonials</div>
+      <h2 class="s-title">What Clients <strong>Say</strong></h2>
+      <div class="s-rule"></div>
+    </div>
+    <div class="testi-container fade-up">
+      <div class="testi-track" id="ttrack">
+        <div class="testi-slide"><div class="testi-card">
+          <div class="tq">"</div>
+          <p class="tt">Crescite Properties made my dream of owning a home in GRA a reality. The team was professional from start to finish — verified documents, no hidden charges, and seamless transaction. I couldn't be happier!</p>
+          <div class="tbot"><div class="tav"><div class="tav-ph">👤</div></div><div><div class="tn">Engr. Chukwuemeka Obi</div><div class="tl">Port Harcourt, Rivers State</div><div class="tstars">★★★★★</div></div></div>
+        </div></div>
+        <div class="testi-slide"><div class="testi-card">
+          <div class="tq">"</div>
+          <p class="tt">I invested in land through Crescite Properties and the appreciation has been phenomenal. Prince Charles personally guided me through the entire process. Their transparency and integrity are second to none.</p>
+          <div class="tbot"><div class="tav"><div class="tav-ph">👤</div></div><div><div class="tn">Mrs. Amaka Nwosu</div><div class="tl">Abuja (PHC Investor)</div><div class="tstars">★★★★★</div></div></div>
+        </div></div>
+        <div class="testi-slide"><div class="testi-card">
+          <div class="tq">"</div>
+          <p class="tt">The Realtor's Edge training completely transformed my approach to real estate. Within 3 months of the programme, I closed 4 deals. Crescite Properties doesn't just sell properties — they build careers!</p>
+          <div class="tbot"><div class="tav"><div class="tav-ph">👤</div></div><div><div class="tn">Mr. Tochukwu Eze</div><div class="tl">Real Estate Agent, PH</div><div class="tstars">★★★★½</div></div></div>
+        </div></div>
+        <div class="testi-slide"><div class="testi-card">
+          <div class="tq">"</div>
+          <p class="tt">We hired Crescite Properties for our construction project and the result exceeded our expectations. Quality materials, excellent workmanship, and they finished 2 weeks ahead of schedule. Truly professional!</p>
+          <div class="tbot"><div class="tav"><div class="tav-ph">👤</div></div><div><div class="tn">Barr. Ifeanyi Okoro</div><div class="tl">Rumuola, Port Harcourt</div><div class="tstars">★★★★★</div></div></div>
+        </div></div>
+      </div>
+      <div class="tarrows"><button class="tarr" onclick="prevT()">‹</button><button class="tarr" onclick="nextT()">›</button></div>
+      <div class="tcontrols" id="tdots">
+        <button class="tdot act" onclick="goT(0)"></button>
+        <button class="tdot" onclick="goT(1)"></button>
+        <button class="tdot" onclick="goT(2)"></button>
+        <button class="tdot" onclick="goT(3)"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="fade-left">
+      <div class="s-tag">Contact Us</div>
+      <h2 class="s-title">Get In <strong>Touch</strong></h2>
+      <div class="s-rule"></div>
+      <p class="s-sub" style="margin-bottom:36px">We're ready to help you buy, build, or invest. Reach out today.</p>
+      <div class="ci-item"><div class="ci-ico"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div><div><div class="ci-lbl">Address</div><div class="ci-val">NNPC Business Plaza, KM 10 Airport Road,<br>Rumuodomaya Town, Port Harcourt 500102</div></div></div>
+      <div class="ci-item"><div class="ci-ico"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div><div><div class="ci-lbl">Phone</div><div class="ci-val"><a href="tel:+2349160056873">09160056873</a> · <a href="tel:+2348063997879">08063997879</a><br><a href="tel:+2348128880182">08128880182</a></div></div></div>
+      <div class="ci-item"><div class="ci-ico"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div><div><div class="ci-lbl">Email</div><div class="ci-val"><a href="mailto:cresciteglobalservice@gmail.com">cresciteglobalservice@gmail.com</a></div></div></div>
+      <div class="ci-item"><div class="ci-ico"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></div><div><div class="ci-lbl">Hours</div><div class="ci-val">Monday – Friday: 8:00 AM – 6:00 PM<br>Saturday: 9:00 AM – 4:00 PM</div></div></div>
+    </div>
+    <div class="fade-right">
+      <div class="cform">
+        <form id="cform" action="https://formsubmit.co/cresciteglobalservice@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New Enquiry – Crescite Properties"/>
+          <input type="hidden" name="_captcha" value="false"/>
+          <input type="hidden" name="_template" value="table"/>
+          <div class="frow">
+            <div class="fg"><label>Full Name *</label><input type="text" name="Full Name" placeholder="Your full name" required/></div>
+            <div class="fg"><label>Email *</label><input type="email" name="Email" placeholder="your@email.com" required/></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>Phone</label><input type="tel" name="Phone" placeholder="+234 xxx xxx xxxx"/></div>
+            <div class="fg"><label>Subject</label><select name="Subject"><option>Property Enquiry</option><option>Construction Project</option><option>Investment Advisory</option><option>Leasing Services</option><option>Training Programme</option><option>General Enquiry</option></select></div>
+          </div>
+          <div class="fg"><label>Message *</label><textarea name="Message" placeholder="Tell us how we can help you..." required></textarea></div>
+          <button type="submit" class="btn-submit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            Send Message
+          </button>
+          <div class="fsuc" id="fsuc"><svg width="16" height="16" viewBox="0 0 24 24" fill="#16a34a"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Message sent! We'll reply within 24 hours.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div id="modal">
+  <div class="mbox">
+    <button class="mclose" onclick="closeModal()">✕</button>
+    <div class="mtitle">Become an Investor</div>
+    <div class="msub">Fill in your details and our team will contact you within 24 hours.</div>
+    <form id="mform" action="https://formsubmit.co/cresciteglobalservice@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New Interested Client – Crescite Properties"/>
+      <input type="hidden" name="_captcha" value="false"/>
+      <input type="hidden" name="_template" value="table"/>
+      <div class="frow">
+        <div class="fg"><label>Full Name *</label><input type="text" name="Full Name" placeholder="Your full name" required/></div>
+        <div class="fg"><label>Phone *</label><input type="tel" name="Phone" placeholder="+234 xxx xxx xxxx" required/></div>
+      </div>
+      <div class="fg"><label>Email</label><input type="email" name="Email" placeholder="your@email.com"/></div>
+      <div class="fg"><label>Service Interested In</label><select name="Service"><option>Property Purchase</option><option>Land Investment</option><option>Construction Project</option><option>Real Estate Investment</option><option>Equipment Leasing</option><option>Training Programme</option></select></div>
+      <div class="frow">
+        <div class="fg"><label>Budget</label><select name="Budget"><option>Below ₦5M</option><option>₦5M–₦15M</option><option>₦15M–₦30M</option><option>₦30M–₦50M</option><option>₦50M–₦100M</option><option>Above ₦100M</option></select></div>
+        <div class="fg"><label>Preferred Location</label><input type="text" name="Location" placeholder="e.g. GRA, Rumuola..."/></div>
+      </div>
+      <div class="fg"><label>Additional Message</label><textarea name="Message" placeholder="Tell us more about your requirements..."></textarea></div>
+      <button type="submit" class="btn-submit"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg> Submit Interest</button>
+      <div class="fsuc" id="msuc"><svg width="16" height="16" viewBox="0 0 24 24" fill="#16a34a"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Thank you! We'll contact you within 24 hours.</div>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="ft">
+    <div>
+      <div class="fb-logo">
+        <div class="fb-logo-box">CP</div>
+        <div>
+          <div class="fb-logo-name">Crescite Properties</div>
+          <div style="font-size:0.65rem;color:rgba(255,255,255,0.35);letter-spacing:1px">Crescite Global Services Ltd</div>
+        </div>
+      </div>
+      <p class="fb-desc">Your trusted partner in Real Estate Development, Property Sales, Construction, Leasing, Procurement and Professional Training in Rivers State and across Nigeria.</p>
+      <div class="ft-socials">
+        <a href="https://www.facebook.com/cresciteglobalservices" target="_blank" class="fts">f</a>
+        <a href="https://www.instagram.com/crescite_properties" target="_blank" class="fts">📸</a>
+        <a href="https://www.linkedin.com/company/crescitegsl/" target="_blank" class="fts">in</a>
+        <a href="https://www.youtube.com/@crescitegsl" target="_blank" class="fts">▶</a>
+        <a href="https://www.tiktok.com/@crescitegsl" target="_blank" class="fts">♪</a>
+        <a href="https://x.com/crescitegsl" target="_blank" class="fts">𝕏</a>
+        <a href="https://api.whatsapp.com/send?phone=2349160056873" target="_blank" class="fts">💬</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-title">Quick Links</div>
+      <div class="ft-links">
+        <a href="#hero">Home</a><a href="#about">About Us</a><a href="#properties">Properties</a>
+        <a href="#projects">Projects</a><a href="#training">Training</a><a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-title">Services</div>
+      <div class="ft-links">
+        <a href="#services">Property Sales</a><a href="#services">Construction</a>
+        <a href="#services">Equipment Leasing</a><a href="#services">Vehicle Leasing</a>
+        <a href="#services">Procurement</a><a href="#services">Investment Advisory</a>
+        <a href="#training">Realtor Training</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-title">Contact Info</div>
+      <div class="ft-ci"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg><span>NNPC Business Plaza, KM 10 Airport Road, Rumuodomaya, Port Harcourt</span></div>
+      <div class="ft-ci"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><div><a href="tel:+2349160056873">09160056873</a><br><a href="tel:+2348063997879">08063997879</a></div></div>
+      <div class="ft-ci"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><a href="mailto:cresciteglobalservice@gmail.com">cresciteglobalservice@gmail.com</a></div>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <div>© <span id="yr"></span> Crescite Properties | Crescite Global Services Ltd. All Rights Reserved.</div>
+    <div>Crafted with <span style="color:var(--gold)">♥</span> in Port Harcourt</div>
+  </div>
+</footer>
+
+<!-- FLOATS -->
+<div class="floats">
+  <button class="fl fl-top" id="top-btn" onclick="scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+  <a href="tel:+2349160056873" class="fl fl-call" title="Call Us"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
+  <a href="https://api.whatsapp.com/send?phone=2349160056873&text=Hello Crescite Properties, I need information." target="_blank" class="fl fl-wa" title="WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.5l5.797-1.52A11.932 11.932 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.659-.497-5.193-1.367l-.372-.22-3.44.902.921-3.355-.241-.386A9.937 9.937 0 012 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10z"/></svg></a>
+</div>
+
+<script>
+// LOADER
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('gone'),1600));
+
+// SCROLL EVENTS
+window.addEventListener('scroll',()=>{
+  const st=document.documentElement.scrollTop,sh=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('prog').style.width=(st/sh*100)+'%';
+  document.getElementById('nav').classList.toggle('solid',st>30);
+  document.getElementById('top-btn').classList.toggle('show',st>400);
+  // active nav
+  let cur='';
+  document.querySelectorAll('section[id]').forEach(s=>{if(window.scrollY>=s.offsetTop-90)cur=s.id});
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.toggle('act',a.getAttribute('href')==='#'+cur);
+  });
+});
+
+// HAMBURGER
+const ham=document.getElementById('ham'),mob=document.getElementById('mob-nav');
+ham.addEventListener('click',()=>{ham.classList.toggle('open');mob.classList.toggle('open')});
+function closeMob(){ham.classList.remove('open');mob.classList.remove('open')}
+
+// INTERSECTION OBSERVER
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:0.1});
+document.querySelectorAll('.fade-up,.fade-left,.fade-right').forEach(el=>obs.observe(el));
+
+// COUNTERS
+let counted=false;
+const cobs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting&&!counted){counted=true;document.querySelectorAll('.stat-n[data-t]').forEach(el=>{const t=+el.getAttribute('data-t'),d=2200;let c=0;const s=setInterval(()=>{c+=t/(d/16);if(c>=t){c=t;clearInterval(s)}el.textContent=Math.floor(c).toLocaleString()+'+'},16)})}})},{threshold:0.4});
+document.querySelectorAll('.stat-n').forEach(el=>cobs.observe(el));
+
+// PROJ TABS
+function showTab(id,btn){
+  document.querySelectorAll('.ppanel').forEach(p=>p.classList.remove('act'));
+  document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('act'));
+  document.getElementById('tab-'+id).classList.add('act');btn.classList.add('act');
+}
+
+// LIGHTBOX
+function openLb(src,title){document.getElementById('lb-img').src=src;document.getElementById('lb-img').alt=title;document.getElementById('lb').classList.add('open');document.body.style.overflow='hidden'}
+function closeLb(){document.getElementById('lb').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();closeModal()}});
+
+// TESTI
+let tc=0;const tcount=4;let ta;
+function updT(){document.getElementById('ttrack').style.transform=`translateX(-${tc*100}%)`;document.querySelectorAll('.tdot').forEach((d,i)=>d.classList.toggle('act',i===tc))}
+function nextT(){tc=(tc+1)%tcount;updT()}function prevT(){tc=(tc-1+tcount)%tcount;updT()}function goT(i){tc=i;updT()}
+ta=setInterval(nextT,5500);
+document.querySelector('.testi-container').addEventListener('mouseenter',()=>clearInterval(ta));
+document.querySelector('.testi-container').addEventListener('mouseleave',()=>{ta=setInterval(nextT,5500)});
+
+// MODAL
+function openModal(){document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow=''}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+
+// FORMS
+document.getElementById('cform').addEventListener('submit',function(e){
+  e.preventDefault();
+  fetch(this.action,{method:'POST',body:new FormData(this),headers:{'Accept':'application/json'}})
+    .then(()=>{const s=document.getElementById('fsuc');s.classList.add('show');this.reset();setTimeout(()=>s.classList.remove('show'),6000)})
+    .catch(()=>this.submit());
+});
+document.getElementById('mform').addEventListener('submit',function(e){
+  e.preventDefault();
+  fetch(this.action,{method:'POST',body:new FormData(this),headers:{'Accept':'application/json'}})
+    .then(()=>{const s=document.getElementById('msuc');s.classList.add('show');this.reset();setTimeout(()=>{s.classList.remove('show');closeModal()},3000)})
+    .catch(()=>this.submit());
+});
+
+// PROP FILTER
+function filterProps(btn,cat){
+  document.querySelectorAll('.filter-pill').forEach(p=>p.classList.remove('active'));btn.classList.add('active');
+  document.querySelectorAll('.prop-card').forEach(c=>{c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none'});
+}
+
+// YEAR
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
